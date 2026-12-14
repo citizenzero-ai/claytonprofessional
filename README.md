@@ -22,7 +22,7 @@ A static, mobile-first landing page for paid ads. No build step: it's plain HTML
 - `photos`: product cutouts for all six models are in place. To swap one, replace the transparent WebP named after the model
   (`assets/img/models/c75k.webp`, `c190k.webp`, and so on). Remove a model ID from this list to show a line drawing instead
 - `reviews`: paste real customer or creator reviews only. The section stays hidden until you add one
-- `promo`: dates and promo-bar text. The bar shows "upcoming" text before Jan 17, "live" text during the promo and hides itself after Feb 14
+- `promo`: the top promo bar is off. Set `enabled: true` and edit the text and dates to turn it on. It shows "upcoming" text before the start date, "live" text during, and hides itself after the end date
 
 ## Lifestyle photos
 Drop JPGs (about 1200 px wide) into `assets/img/lifestyle/` with these exact names and they appear automatically:

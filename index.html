@@ -73,7 +73,9 @@ p{margin:0}
 .promo[hidden]{display:none}
 .hdr{position:sticky;top:0;z-index:50;background:var(--navy-dd);color:#fff;border-bottom:3px solid var(--red)}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
-.hdr .logo img{height:38px;width:auto}
+.hdr .logo img{height:auto;width:min(44vw,190px)}
+.hdr .btn{white-space:nowrap}
+@media (max-width:479px){.hide-s{display:none}}
 .nav{display:none}
 .nav a{font-family:var(--cond);font-weight:700;font-size:17px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;color:#CFDBE0;padding:6px 2px}
 .nav a:hover{color:#fff}
@@ -92,9 +94,11 @@ p{margin:0}
 .hcopy{grid-area:copy}
 .hctas{grid-area:ctas}
 .car{grid-area:car}
-.hero h1{font-size:36px;line-height:.98}
+.hero h1{font-size:clamp(24px,8.4vw,34px);line-height:1}
+.hero h1 .ln{display:block;white-space:nowrap}
 .hero .kick{color:var(--red-l)}
 .hero h1 em{font-style:normal;color:var(--red-l)}
+.hero h1 em.cold{color:#7FD4F5}
 .hero .sub{font-size:17px;color:#DCE6EA;margin-top:12px;max-width:520px}
 .hero .ctas{display:grid;gap:10px;margin-top:18px}
 
@@ -279,21 +283,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .use p{margin-top:6px;font-size:15px;color:#DCE6EA}
 .use .pick{margin-top:10px;font-family:var(--cond);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--red-l)}
 
-/* ---------- bundles ---------- */
-.bundles{display:grid;gap:12px;margin-top:22px}
-.bundle{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-items:start}
-.bundle .bi{grid-row:span 3;width:52px;height:52px;border-radius:50%;background:var(--navy-d);display:grid;place-items:center}
-.bundle .bi svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.bundle h3{font-size:17px;color:var(--navy-d)}
-.bundle .box{font-weight:700;color:var(--ink)}
-.bundle .box b{color:var(--red-t)}
-.bundle p{font-size:15px;color:var(--ink-2)}
-.bundle .when{grid-column:2;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:var(--red-t);margin-top:4px}
-.bundle.feature{background:var(--navy-d);border-color:var(--navy-d);color:#fff}
-.bundle.feature h3,.bundle.feature .box{color:#fff}
-.bundle.feature p{color:#CFDBE0}
-.bundle.feature .bi{background:var(--red)}
-.bundle.feature .when,.bundle.feature .box b{color:var(--red-l)}
 .disc{font-size:13px;color:var(--mute);margin-top:12px}
 
 /* ---------- safety ---------- */
@@ -332,7 +321,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 /* ---------- footer ---------- */
 .ftr{background:var(--navy-dd);color:#9FB4BE;font-size:14px;padding:36px 0 28px}
 .ftr .wrap{display:grid;gap:18px}
-.ftr img{height:42px;width:auto}
+.ftr img{width:220px;height:auto}
 .ftr a{color:#CFDBE0}
 .ftr .links{display:flex;flex-wrap:wrap;gap:8px 18px}
 .ftr small{font-size:12px;line-height:1.5}
@@ -345,7 +334,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 /* ================= TABLET ================= */
 @media (min-width:640px){
   :root{--pad:32px}
-  .hero h1{font-size:50px}
+  .hero h1{font-size:44px}
   .hero .ctas{display:flex;flex-wrap:wrap}
   .car-stage{aspect-ratio:16/10}
   .statbar{grid-template-columns:repeat(4,1fr)}
@@ -353,7 +342,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .lineup{grid-template-columns:repeat(2,1fr)}
   .icongrid{grid-template-columns:repeat(3,1fr)}
   .uses{grid-template-columns:repeat(2,1fr)}
-  .bundles{grid-template-columns:repeat(2,1fr)}
   .reviews{grid-template-columns:repeat(2,1fr)}
   .stores{grid-template-columns:repeat(2,1fr)}
   .result{grid-template-columns:1fr 1.1fr}
@@ -371,11 +359,11 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .nav{display:flex;gap:26px}
   .menu-btn,.drawer{display:none!important}
   .hdr .wrap{height:72px}
-  .hdr .logo img{height:44px}
+  .hdr .logo img{width:240px}
   .hdr .btn{min-height:44px;padding:0 18px;font-size:13px}
   .hero-grid{grid-template-columns:1fr 1.12fr;grid-template-areas:"copy car" "ctas car";grid-template-rows:auto 1fr;column-gap:48px;padding-top:56px;padding-bottom:44px}
   .hcopy{align-self:end}
-  .hero h1{font-size:62px}
+  .hero h1{font-size:clamp(38px,3.9vw,52px)}
   .hero .sub{font-size:20px}
   .hero .ctas{display:flex;margin-top:26px;align-self:start}
   .car{margin-top:0}
@@ -407,8 +395,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .swipe{display:none}
   .uses{grid-template-columns:repeat(4,1fr)}
   .use{min-height:340px}
-  .bundles{grid-template-columns:repeat(3,1fr)}
-  .bundle.feature{grid-column:span 1}
   .safety{grid-template-columns:.9fr 1.1fr;align-items:start;gap:48px}
   .reviews{grid-template-columns:repeat(3,1fr)}
   .stores{grid-template-columns:repeat(4,1fr);max-width:none}
@@ -426,24 +412,23 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 <!-- ================= HEADER ================= -->
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Clayton Professional home"><img src="assets/img/clayton-professional-logo.webp" alt="Clayton Professional" width="890" height="256"></a>
+    <a class="logo" href="#top" aria-label="Clayton Professional home"><img src="assets/img/clayton-professional-logo-white.webp" alt="Clayton Professional" width="1241" height="218"></a>
     <nav class="nav" aria-label="Main">
       <a href="#lineup">Lineup</a>
       <a href="#finder">Heater Finder</a>
       <a href="#models">Models</a>
       <a href="#compare">Compare</a>
-      <a href="#bundles">Bundles</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="hdr-r">
-      <a class="btn btn-red" href="#buy" data-track="header_buy">Where to Buy</a>
+      <a class="btn btn-red" href="#buy" data-track="header_buy"><span class="hide-s">Where to&nbsp;</span>Buy</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
   <div class="drawer" id="drawer">
-    <a href="#lineup">Lineup</a><a href="#finder">Heater Finder</a><a href="#models">Models</a><a href="#compare">Compare</a><a href="#bundles">Bundles</a><a href="#safety">Safety</a><a href="#faq">FAQ</a>
+    <a href="#lineup">Lineup</a><a href="#finder">Heater Finder</a><a href="#models">Models</a><a href="#compare">Compare</a><a href="#safety">Safety</a><a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -454,7 +439,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   <div class="wrap hero-grid">
     <div class="hcopy">
       <div class="kick">Kerosene + Propane Forced Air</div>
-      <h1 id="heroTitle" style="margin-top:10px">Heat that <em>shows up</em> when it's below zero.</h1>
+      <h1 id="heroTitle" style="margin-top:10px"><span class="ln">Heat that</span> <span class="ln"><em>shows up</em></span> <span class="ln">when it's</span> <span class="ln"><em class="cold">below zero.</em></span></h1>
       <p class="sub">Six portable forced air heaters from 60,000 to 215,000 BTU, built for jobsites, barns and shops, and tested in sub-zero temperatures.</p>
     </div>
     <div class="hctas ctas">
@@ -574,17 +559,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   </div>
 </section>
 
-<!-- ================= BUNDLES ================= -->
-<section class="sec" id="bundles" aria-labelledby="bundlesTitle">
-  <div class="wrap">
-    <div class="kick">Launch Bundles</div>
-    <h2 id="bundlesTitle">More in the box. Ready to work.</h2>
-    <p class="lede">For a limited time, select Clayton heaters come with the gear you'd buy next anyway.</p>
-    <div class="bundles" id="bundlesGrid"></div>
-    <p class="disc" id="bundleDisc"></p>
-  </div>
-</section>
-
 <!-- ================= SAFETY ================= -->
 <section class="sec dark" id="safety" aria-labelledby="safetyTitle">
   <div class="wrap safety">
@@ -636,7 +610,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 <!-- ================= FOOTER ================= -->
 <footer class="ftr">
   <div class="wrap">
-    <img src="assets/img/clayton-professional-logo.webp" alt="Clayton Professional" width="890" height="256" loading="lazy">
+    <img src="assets/img/clayton-professional-logo-white.webp" alt="Clayton Professional" width="1241" height="218" loading="lazy">
     <div class="links">
       <a href="#lineup">Lineup</a><a href="#compare">Compare</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a href="#buy">Where to Buy</a>
     </div>
@@ -655,11 +629,13 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
    CONFIG — edit this block to update the page. No other code changes needed.
    ===================================================================== */
 const CONFIG = {
-  // Promo bar. Shows "upcoming" text before start, "live" text during, hides after end.
+  // Promo bar. Set enabled:true and write your message to turn it on.
+  // Shows "upcoming" text before start, "live" text during, hides after end.
   promo: {
+    enabled: false,
     start: "2027-01-17", end: "2027-02-14",
-    upcoming: 'Launch bundles start Jan 17. <a href="#bundles">See what\'s in the box →</a>',
-    live: 'Launch bundles: free add-ons with select heaters through Feb 14. <a href="#bundles">See bundles →</a>'
+    upcoming: 'New: Clayton Professional forced air heaters. <a href="#lineup">See the lineup →</a>',
+    live: 'New: Clayton Professional forced air heaters. <a href="#lineup">See the lineup →</a>'
   },
   // Retailer buttons. Replace "#" with real product or store-locator URLs.
   // UTM parameters from your ad click are passed through to these links automatically.
@@ -680,7 +656,6 @@ const CONFIG = {
     // Paste REAL customer or creator reviews only. The section stays hidden while this is empty.
     // { stars: 5, text: "Kept our framing crew working through a week of single digits.", name: "Name, Company", model: "C190K" }
   ],
-  bundleDisclaimer: "Bundles available at participating retailers and usstove.com while supplies last. Contents and dates may vary by retailer.",
   legal: "© 2027 United States Stove Company, a World Marketing of America company. Clayton Professional is a trademark of United States Stove Company. Specifications are subject to change. Always read and follow the owner's manual."
 };
 
@@ -708,21 +683,6 @@ const USES = [
     icon:'<path d="M3 21V9l9-5 9 5v12"/><path d="M6 21v-9h12v9M6 15h12M6 18h12"/>' },
   { key:"outage", title:"Storm Backup", text:"Pair with a generator to heat a garage or work area when the power's out.", pick:"Fan needs 120V · see safety",
     icon:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' }
-];
-
-const BUNDLES = [
-  { title:"Safety Bundle", box:"Heater <b>+</b> battery CO alarm", text:"Every model. The smart way to run any forced air heater.", when:"Jan 17 – Feb 14", feature:true,
-    icon:'<circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>' },
-  { title:"Ready-to-Run Kit", box:"Kerosene heater <b>+</b> fuel can <b>+</b> siphon pump", text:"Everything you need to fuel up and fire it the day it arrives.", when:"Jan 17 – Feb 14 · Kerosene models",
-    icon:'<path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 13h5"/>' },
-  { title:"Jobsite Power Kit", box:"Heater <b>+</b> heavy-duty extension cord", text:"Every Clayton needs 120V for the fan, and outlets are never where you need them.", when:"Jan 17 – Feb 14",
-    icon:'<path d="M9 3v5M15 3v5M7 8h10v4a5 5 0 0 1-10 0z"/><path d="M12 17v4"/>' },
-  { title:"Big Game Garage Party", box:"Propane heater <b>+</b> pellet grill deal", text:"Heat the garage, fire up the grill, host the game.", when:"Feb 7 – 14 · Propane models",
-    icon:'<path d="M4 10h16l-2 8H6z"/><path d="M8 6c0-1.5 1-2 1-3M12 6c0-1.5 1-2 1-3M16 6c0-1.5 1-2 1-3M7 18l-1 3M17 18l1 3"/>' },
-  { title:"Gift with Purchase", box:"Free cooking pellets <b>or</b> grill gloves", text:"With qualifying heater orders on usstove.com.", when:"usstove.com orders",
-    icon:'<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14"/><path d="M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>' },
-  { title:"Tailgate & Camp", box:"C60G <b>+</b> collapsible fire pit", text:"Propane heat for the hunting camp, tailgate or ice shack staging area.", when:"While supplies last",
-    icon:'<path d="M4 20l8-14 8 14z"/><path d="M12 20v-5"/>' }
 ];
 
 const FAQ = [
@@ -815,7 +775,7 @@ function chips(m){
 (function(){
   const p = CONFIG.promo, el = $("#promo"), now = new Date();
   const start = new Date(p.start + "T00:00:00"), end = new Date(p.end + "T23:59:59");
-  if (now > end) return;
+  if (!p.enabled || now > end) return;
   el.innerHTML = now < start ? p.upcoming : p.live;
   el.hidden = false;
 })();
@@ -965,15 +925,6 @@ document.querySelectorAll(".use[data-photo]").forEach(el => {
   img.onload = () => { el.style.backgroundImage = `url('${src}')`; el.classList.add("has-photo"); };
   img.src = src;
 });
-
-/* ===================== bundles ===================== */
-$("#bundlesGrid").innerHTML = BUNDLES.map(b => `
-  <article class="bundle${b.feature ? " feature" : ""}">
-    <div class="bi"><svg viewBox="0 0 24 24" aria-hidden="true">${b.icon}</svg></div>
-    <h3>${b.title}</h3><div class="box">${b.box}</div><p>${b.text}</p>
-    <div class="when">${b.when}</div>
-  </article>`).join("");
-$("#bundleDisc").textContent = CONFIG.bundleDisclaimer;
 
 /* ===================== reviews (only real ones) ===================== */
 if (CONFIG.reviews.length) {
