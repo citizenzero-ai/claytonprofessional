@@ -17,16 +17,23 @@ A static, mobile-first landing page for paid ads. No build step: it's plain HTML
 4. Update the `<link rel="canonical">` URL in the `<head>` of `index.html` to your final domain.
 
 ## Things to fill in before launch (all in the CONFIG block near the bottom of index.html)
-- `stores`: replace each `"#"` with the real usstove.com, Amazon, Home Depot and dealer-locator URLs
-- `buyLinks`: optional direct product URLs per model (otherwise "Buy" scrolls to Where to Buy)
+- `shopUrl`: every "Where to Buy" and "Buy" button goes here (currently https://www.usstove.com/). Swap in a collection or product page later
+- `stores`: the Where to Buy section only shows buttons that have a real URL. Add Amazon, Home Depot or dealer-locator links to show those buttons
+- `buyLinks`: optional direct product URLs per model (otherwise "Buy" goes to `shopUrl`)
 - `photos`: product cutouts for all six models are in place. To swap one, replace the transparent WebP named after the model
   (`assets/img/models/c75k.webp`, `c190k.webp`, and so on). Remove a model ID from this list to show a line drawing instead
 - `reviews`: paste real customer or creator reviews only. The section stays hidden until you add one
 - `promo`: the top promo bar is off. Set `enabled: true` and edit the text and dates to turn it on. It shows "upcoming" text before the start date, "live" text during, and hides itself after the end date
 
 ## Lifestyle photos
-Drop JPGs (about 1200 px wide) into `assets/img/lifestyle/` with these exact names and they appear automatically:
-`jobsite.jpg`, `farm.jpg`, `garage.jpg`, `outage.jpg`
+The four "Built For" cards load free photos from Unsplash (Unsplash License: free for commercial use, no attribution required):
+- Jobsites: Aleksi Partanen, https://unsplash.com/photos/uBgWBlJ7EMQ
+- Farms & Barns: Roger Starnes Sr, https://unsplash.com/photos/KDsypVfppV8
+- Garages & Shops: Daniel Khilchenko, https://unsplash.com/photos/XfpcUoV49MY
+- Storm Backup: Steffen Lemmerzahl, https://unsplash.com/photos/zn_Kt49unEs
+
+To use your own photos instead (recommended once you have real Clayton lifestyle shots), drop JPGs (about 1200 px wide) into
+`assets/img/lifestyle/` named `jobsite.jpg`, `farm.jpg`, `garage.jpg` and `outage.jpg`. A local file always wins over the Unsplash photo.
 
 ## Ad links
 - Link to a specific model: `https://yourdomain.com/?model=c190k` (or `/#c190k`)

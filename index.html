@@ -118,12 +118,9 @@ p{margin:0}
 .car-slide.out{opacity:0;transform:translateX(-9%) scale(.94)}
 .car-slide.rev{transform:translateX(-9%) scale(.94)}
 .car-slide.out.rev{transform:translateX(9%) scale(.94)}
-.hero .badge{transition:opacity .45s,transform .45s cubic-bezier(.2,.75,.2,1)}
-.car.kero .badge{opacity:0;transform:scale(.6) rotate(-8deg)}
-.b-mf{position:absolute;top:-7%;right:-6px;z-index:2;width:104px;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:opacity .45s,transform .45s cubic-bezier(.2,.75,.2,1);pointer-events:none}
-.car.lp .b-mf,.car:not(.kero):not(.lp) .b-mf{opacity:0;transform:scale(.6)}
-.hero .badge{position:absolute;top:0;right:4px;z-index:2;width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;text-align:center;font-family:var(--cond);font-style:italic;font-weight:800;font-size:15px;line-height:.95;text-transform:uppercase;transform:rotate(-8deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.hero .badge svg{width:20px;height:20px;margin:0 auto 3px;display:block}
+.b-mf,.b-sz{position:absolute;top:-7%;right:-6px;z-index:2;width:104px;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:opacity .45s,transform .45s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.car.lp .b-mf,.car.kero .b-sz,.car:not(.kero):not(.lp) .b-mf,.car:not(.kero):not(.lp) .b-sz{opacity:0;transform:scale(.6)}
+.b-sz{width:110px}
 .car-read{position:relative;background:rgba(19,37,47,.72);border-left:4px solid var(--red);padding:12px 14px 14px;backdrop-filter:blur(4px)}
 .car-top{display:flex;justify-content:space-between;align-items:baseline}
 .car-cat{font-family:var(--cond);font-style:italic;font-weight:800;font-size:16px;text-transform:uppercase;color:var(--red-l);letter-spacing:.3px}
@@ -246,7 +243,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .icongrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .icongrid div{background:var(--navy-d);color:#fff;border-radius:var(--r);padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .icongrid svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.icongrid .ico{height:46px;display:flex;align-items:center;justify-content:center}
+.icongrid .ico{height:54px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icongrid div{justify-content:flex-start}
 .icongrid .ico img{height:44px;width:auto;max-width:100%}
 .icongrid .ico img.wide{height:54px}
 .icongrid span{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:12px;line-height:1.15;text-transform:uppercase}
@@ -288,6 +286,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .use>*{position:relative;z-index:1}
 .use .ic{position:absolute;top:16px;left:18px;width:44px;height:44px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .use.has-photo .ic{display:none}
+.use{background-size:cover;background-position:center}
+.use.has-photo:before{background:linear-gradient(180deg,rgba(19,37,47,.15) 0%,rgba(19,37,47,.35) 40%,rgba(19,37,47,.94) 100%)}
 .use h3{font-size:22px}
 .use p{margin-top:6px;font-size:15px;color:#DCE6EA}
 .use .pick{margin-top:10px;font-family:var(--cond);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.5px;color:var(--red-l)}
@@ -322,8 +322,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .buy{background:radial-gradient(120% 120% at 80% 0%,#3E6C80,#1B3441 70%);color:#fff;text-align:center}
 .buy h2{color:#fff}
 .buy .lede{margin-left:auto;margin-right:auto}
-.stores{display:grid;gap:10px;margin:26px auto 0;max-width:720px}
-.stores .btn{min-height:56px;font-size:14px}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px auto 0;max-width:720px}
+.stores .btn{min-height:56px;font-size:14px;flex:1 1 240px;max-width:340px}
 .stores .btn-white{background:#fff;color:var(--navy-d)}
 .stores .btn-white:hover{background:var(--grey)}
 
@@ -352,7 +352,6 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .icongrid{grid-template-columns:repeat(3,1fr)}
   .uses{grid-template-columns:repeat(2,1fr)}
   .reviews{grid-template-columns:repeat(2,1fr)}
-  .stores{grid-template-columns:repeat(2,1fr)}
   .result{grid-template-columns:1fr 1.1fr}
   .result .rpic{aspect-ratio:auto}
   .result .acts{grid-template-columns:1fr 1fr}
@@ -381,8 +380,9 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .car-read{padding:16px 20px 18px}
   .car-model{font-size:34px}
   .car-btu b{font-size:44px}
-  .hero .badge{width:108px;height:108px;font-size:19px}
-  .b-mf{width:142px;top:-9%;right:-14px}
+  .b-mf,.b-sz{top:-9%;right:-14px}
+  .b-mf{width:142px}
+  .b-sz{width:150px}
   .car-dots button{font-size:13px}
   .statbar div{padding:20px 32px}
   .statbar b{font-size:30px}
@@ -407,7 +407,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .use{min-height:340px}
   .safety{grid-template-columns:.9fr 1.1fr;align-items:start;gap:48px}
   .reviews{grid-template-columns:repeat(3,1fr)}
-  .stores{grid-template-columns:repeat(4,1fr);max-width:none}
+  .stores{max-width:none}
   .ftr .wrap{grid-template-columns:auto auto 1fr;align-items:center;gap:40px}
   .ftr .links{flex-wrap:nowrap;white-space:nowrap}
 }
@@ -431,7 +431,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
       <a href="#faq">FAQ</a>
     </nav>
     <div class="hdr-r">
-      <a class="btn btn-red" href="#buy" data-track="header_buy"><span class="hide-s">Where to&nbsp;</span>Buy</a>
+      <a class="btn btn-red" href="#buy" data-shop data-track="header_buy"><span><span class="hide-s">Where to </span>Buy</span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -455,7 +455,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
     <div class="hctas ctas">
       <a class="btn btn-red" href="#finder" data-track="hero_finder">Find Your Heater
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-ghost" href="#buy" data-track="hero_buy">Where to Buy</a>
+      <a class="btn btn-ghost" href="#buy" data-shop data-track="hero_buy">Where to Buy</a>
     </div>
 
     <!-- ===== Lineup carousel: cycles fuel category + heating capacity ===== -->
@@ -466,7 +466,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
       <div class="car-stage" id="carStage">
         <div class="car-ghost" id="carGhost" aria-hidden="true"></div>
         <div class="car-floor" aria-hidden="true"></div>
-        <div class="badge" aria-hidden="true"><div><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/></svg>Sub-Zero<br>Tested</div></div>
+        <img class="b-sz" src="assets/img/icons/sub-zero-badge.png" alt="" aria-hidden="true" width="486" height="360">
         <img class="b-mf" src="assets/img/icons/multi-fuel-badge.png" alt="" aria-hidden="true" width="442" height="360">
       </div>
       <div class="car-read" id="carRead" aria-live="off">
@@ -611,7 +611,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   <div class="wrap">
     <div class="kick">Where to Buy</div>
     <h2 id="buyTitle">Get a Clayton on the job.</h2>
-    <p class="lede">Order online or find Clayton Professional heaters at a retailer near you.</p>
+    <p class="lede">Order Clayton Professional forced air heaters online at usstove.com.</p>
     <div class="stores" id="stores"></div>
   </div>
 </section>
@@ -623,7 +623,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   <div class="wrap">
     <img src="assets/img/clayton-professional-logo-white.webp" alt="Clayton Professional" width="1241" height="218" loading="lazy">
     <div class="links">
-      <a href="#lineup">Lineup</a><a href="#compare">Compare</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a href="#buy">Where to Buy</a>
+      <a href="#lineup">Lineup</a><a href="#compare">Compare</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a href="#buy" data-shop>Shop usstove.com</a>
     </div>
     <small id="legal"></small>
   </div>
@@ -632,7 +632,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 <!-- ================= STICKY MOBILE CTA ================= -->
 <div class="sticky" id="sticky" aria-hidden="true">
   <a class="btn btn-ghost" href="#finder" data-track="sticky_finder" tabindex="-1">Find My Heater</a>
-  <a class="btn btn-red" href="#buy" data-track="sticky_buy" tabindex="-1">Where to Buy</a>
+  <a class="btn btn-red" href="#buy" data-shop data-track="sticky_buy" tabindex="-1">Where to Buy</a>
 </div>
 
 <script>
@@ -648,15 +648,17 @@ const CONFIG = {
     upcoming: 'New: Clayton Professional forced air heaters. <a href="#lineup">See the lineup →</a>',
     live: 'New: Clayton Professional forced air heaters. <a href="#lineup">See the lineup →</a>'
   },
-  // Retailer buttons. Replace "#" with real product or store-locator URLs.
+  // Main store link. Every "Where to Buy" / "Buy" button goes here unless a model has its own link below.
+  shopUrl: "https://www.usstove.com/",
+  // Retailer buttons in the Where to Buy section. Buttons left as "#" are hidden until you add a real URL.
   // UTM parameters from your ad click are passed through to these links automatically.
   stores: [
-    { label: "Shop usstove.com", url: "#", style: "red" },
+    { label: "Shop usstove.com", url: "https://www.usstove.com/", style: "red" },
     { label: "Buy on Amazon", url: "#", style: "white" },
     { label: "Shop Home Depot", url: "#", style: "white" },
     { label: "Find a Dealer", url: "#", style: "ghost" }
   ],
-  // Per-model buy links (optional). If blank, the model's "Buy" button scrolls to Where to Buy.
+  // Per-model buy links (optional). If blank, the model's "Buy" button goes to shopUrl.
   buyLinks: { C75K: "", C135K: "", C190K: "", C215K: "", C60G: "", C125G: "" },
   // Product photos: drop a transparent PNG/WebP named after the model into assets/img/models/
   // (e.g. c75k.webp). Until then a clean line drawing shows in its place.
@@ -667,7 +669,7 @@ const CONFIG = {
     // Paste REAL customer or creator reviews only. The section stays hidden while this is empty.
     // { stars: 5, text: "Kept our framing crew working through a week of single digits.", name: "Name, Company", model: "C190K" }
   ],
-  legal: "© 2027 United States Stove Company, a World Marketing of America company. Clayton Professional is a trademark of United States Stove Company. Specifications are subject to change. Always read and follow the owner's manual."
+  legal: "© 2027 United States Stove Company, a World Marketing of America company. Clayton Professional is a trademark of United States Stove Company. Lifestyle photos via Unsplash. Specifications are subject to change. Always read and follow the owner's manual."
 };
 
 const MODELS = [
@@ -686,13 +688,13 @@ const MODELS = [
 ];
 
 const USES = [
-  { key:"jobsite", title:"Jobsites", text:"Keep crews moving and materials workable through freeze-ups.", pick:"Try the C135K or C190K",
+  { key:"jobsite", photo:"https://images.unsplash.com/photo-1710595678637-9315c88ee873?auto=format&fit=crop&w=1000&q=70", credit:"Aleksi Partanen", title:"Jobsites", text:"Keep crews moving and materials workable through freeze-ups.", pick:"Try the C135K or C190K",
     icon:'<path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-6h4v6"/>' },
-  { key:"farm", title:"Farms & Barns", text:"Warm calving pens, shops and equipment bays fast.", pick:"Try the C190K or C125G",
+  { key:"farm", photo:"https://images.unsplash.com/photo-1766021878204-6edcceebf64e?auto=format&fit=crop&w=1000&q=70", credit:"Roger Starnes Sr", title:"Farms & Barns", text:"Warm calving pens, shops and equipment bays fast.", pick:"Try the C190K or C125G",
     icon:'<path d="M3 21V10l9-6 9 6v11"/><path d="M8 21v-7h8v7M8 14l8 7M16 14l-8 7"/>' },
-  { key:"garage", title:"Garages & Shops", text:"Push heat across the bay in minutes, then dial it in.", pick:"Try the C75K or C60G",
+  { key:"garage", photo:"https://images.unsplash.com/photo-1755237449468-e70840025313?auto=format&fit=crop&w=1000&q=70", credit:"Daniel Khilchenko", title:"Garages & Shops", text:"Push heat across the bay in minutes, then dial it in.", pick:"Try the C75K or C60G",
     icon:'<path d="M3 21V9l9-5 9 5v12"/><path d="M6 21v-9h12v9M6 15h12M6 18h12"/>' },
-  { key:"outage", title:"Storm Backup", text:"Pair with a generator to heat a garage or work area when the power's out.", pick:"Fan needs 120V · see safety",
+  { key:"outage", photo:"https://images.unsplash.com/photo-1607545034422-d71822297baf?auto=format&fit=crop&w=1000&q=70", credit:"Steffen Lemmerzahl", title:"Storm Backup", text:"Pair with a generator to heat a garage or work area when the power's out.", pick:"Fan needs 120V · see safety",
     icon:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>' }
 ];
 
@@ -743,11 +745,11 @@ const byId = id => MODELS.find(m => m.id.toLowerCase() === String(id).toLowerCas
 const utm = (() => { const p = new URLSearchParams(location.search); const o = new URLSearchParams(); for (const [k,v] of p) if (/^utm_|^gclid$|^fbclid$/.test(k)) o.set(k,v); return o.toString(); })();
 function withUtm(url){ if (!utm || !url || url.startsWith("#")) return url; return url + (url.includes("?") ? "&" : "?") + utm; }
 function track(name, data){ (window.dataLayer = window.dataLayer || []).push(Object.assign({ event:"clayton_" + name }, data || {})); }
-function buyHref(m){ const u = CONFIG.buyLinks[m.id]; return u ? withUtm(u) : "#buy"; }
-function buyAttrs(m){ const u = CONFIG.buyLinks[m.id]; return u ? 'target="_blank" rel="noopener"' : ""; }
+function buyHref(m){ return withUtm(CONFIG.buyLinks[m.id] || CONFIG.shopUrl); }
+function buyAttrs(m){ return 'target="_blank" rel="noopener"'; }
 
 const gal = m => parseFloat(m.tank);
-const ICONIMG = { mf:["multi-fuel-badge",true], thermo:["thermostat"], diag:["diagnostics"], tank:["fuel-tank"], time:["run-time"], csa:["csa"] };
+const ICONIMG = { mf:["multi-fuel-badge",true], sz:["sub-zero-badge",true], thermo:["thermostat"], diag:["diagnostics"], tank:["fuel-tank"], time:["run-time"], csa:["csa"] };
 function features(m){
   // kerosene models use the Clayton icon set (assets/img/icons/); propane keeps line icons
   if (m.fam === "kero") return [
@@ -758,7 +760,7 @@ function features(m){
     ["@time", m.hrs + " Hour Run Time"],
     ["@csa","CSA Certified"]
   ];
-  return [["dial","3 heat settings"],["spark","Electric ignition"],["hose","10-ft. hose + regulator"],["snow","Sub-zero tested"],["house","Heats up to " + fmt(m.sqft) + " sq. ft."]];
+  return [["dial","3 heat settings"],["spark","Electric ignition"],["hose","10-ft. hose + regulator"],["@sz","Sub-Zero Tested"],["house","Heats up to " + fmt(m.sqft) + " sq. ft."]];
 }
 function callouts(m){
   if (m.fam === "kero") return [
@@ -798,7 +800,7 @@ function renderLineup(fam){
   grid.setAttribute("aria-labelledby", "tab-" + fam);
   grid.innerHTML = list.map(m => `
     <article class="card">
-      <div class="pic prodbg"><span class="fuel ${m.fam}">${famName(m.fam)}</span>${m.fam === "kero" ? '<img class="mfb" src="assets/img/icons/multi-fuel-badge.png" alt="Multi-fuel certified" loading="lazy">' : ""}${photo(m)}</div>
+      <div class="pic prodbg"><span class="fuel ${m.fam}">${famName(m.fam)}</span>${m.fam === "kero" ? '<img class="mfb" src="assets/img/icons/multi-fuel-badge.png" alt="Multi-fuel certified" loading="lazy">' : '<img class="mfb" src="assets/img/icons/sub-zero-badge.png" alt="Sub-zero tested" loading="lazy">'}${photo(m)}</div>
       <div class="body">
         <h3>${m.id}<span>${m.tagline}</span></h3>
         <div class="specs3">
@@ -881,7 +883,7 @@ function renderSpot(id){
     <div class="icongrid" style="--n:${features(m).length}">${features(m).map(([k,t]) => {
       const ic = k[0] === "@"
         ? `<div class="ico"><img src="assets/img/icons/${ICONIMG[k.slice(1)][0]}.png" alt="" ${ICONIMG[k.slice(1)][1] ? 'class="wide"' : ""} loading="lazy"></div>`
-        : `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg>`;
+        : `<div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg></div>`;
       return `<div>${ic}<span>${t}</span></div>`; }).join("")}</div>
     <table class="spectable">
       <caption>${m.id} specifications</caption>
@@ -931,14 +933,16 @@ document.addEventListener("click", e => {
 
 /* ===================== use cases (auto-loads lifestyle photos if present) ===================== */
 $("#usesGrid").innerHTML = USES.map(u => `
-  <article class="use" data-photo="${u.key}">
+  <article class="use" data-photo="${u.key}" data-remote="${u.photo || ""}">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${u.icon}</svg>
     <h3>${u.title}</h3><p>${u.text}</p><div class="pick">${u.pick}</div>
   </article>`).join("");
 document.querySelectorAll(".use[data-photo]").forEach(el => {
-  const src = `assets/img/lifestyle/${el.dataset.photo}.jpg`, img = new Image();
-  img.onload = () => { el.style.backgroundImage = `url('${src}')`; el.classList.add("has-photo"); };
-  img.src = src;
+  // uses assets/img/lifestyle/<key>.jpg if you add one, otherwise the Unsplash photo
+  const local = `assets/img/lifestyle/${el.dataset.photo}.jpg`, remote = el.dataset.remote, img = new Image();
+  img.onload = () => { el.style.backgroundImage = `url('${img.src}')`; el.classList.add("has-photo"); };
+  img.onerror = () => { if (remote && img.src.indexOf(remote) < 0) img.src = remote; };
+  img.src = local;
 });
 
 /* ===================== reviews (only real ones) ===================== */
@@ -952,12 +956,13 @@ if (CONFIG.reviews.length) {
 /* ===================== faq + stores + legal ===================== */
 $("#faqList").innerHTML = FAQ.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
 document.querySelectorAll(".faq details").forEach((d,i) => d.addEventListener("toggle", () => d.open && track("faq_open", { q:i })));
-$("#stores").innerHTML = CONFIG.stores.map(s => {
+$("#stores").innerHTML = CONFIG.stores.filter(s => s.url && !s.url.startsWith("#")).map(s => {
   const ext = s.url && !s.url.startsWith("#");
   const cls = s.style === "red" ? "btn-red" : s.style === "white" ? "btn-white" : "btn-ghost";
   return `<a class="btn ${cls}" href="${withUtm(s.url)}" ${ext ? 'target="_blank" rel="noopener"' : ""} data-track="store_click" data-track-store="${s.label}">${s.label}</a>`;
 }).join("");
 $("#legal").textContent = CONFIG.legal;
+document.querySelectorAll("[data-shop]").forEach(a => { a.href = withUtm(CONFIG.shopUrl); a.target = "_blank"; a.rel = "noopener"; });
 
 /* ===================== FAQ structured data for search ===================== */
 (function(){
