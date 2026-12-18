@@ -118,9 +118,8 @@ p{margin:0}
 .car-slide.out{opacity:0;transform:translateX(-9%) scale(.94)}
 .car-slide.rev{transform:translateX(-9%) scale(.94)}
 .car-slide.out.rev{transform:translateX(9%) scale(.94)}
-.b-mf,.b-sz{position:absolute;top:-7%;right:-6px;z-index:2;width:104px;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:opacity .45s,transform .45s cubic-bezier(.2,.75,.2,1);pointer-events:none}
+.b-mf,.b-sz{position:absolute;top:-3%;right:2px;z-index:2;width:74px;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));transition:opacity .45s,transform .45s cubic-bezier(.2,.75,.2,1);pointer-events:none}
 .car.lp .b-mf,.car.kero .b-sz,.car:not(.kero):not(.lp) .b-mf,.car:not(.kero):not(.lp) .b-sz{opacity:0;transform:scale(.6)}
-.b-sz{width:110px}
 .car-read{position:relative;background:rgba(19,37,47,.72);border-left:4px solid var(--red);padding:12px 14px 14px;backdrop-filter:blur(4px)}
 .car-top{display:flex;justify-content:space-between;align-items:baseline}
 .car-cat{font-family:var(--cond);font-style:italic;font-weight:800;font-size:16px;text-transform:uppercase;color:var(--red-l);letter-spacing:.3px}
@@ -171,7 +170,7 @@ p{margin:0}
 .prodbg>*{position:relative;z-index:1}
 .card .pic{aspect-ratio:4/3;display:grid;place-items:center;padding:18px 14px 22px}
 .card .pic img{width:92%;max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45))}
-.card .mfb{position:absolute;z-index:2;top:6px;right:6px;width:21%;max-width:86px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.card .mfb{position:absolute;z-index:2;top:8px;right:8px;width:17%;max-width:76px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
 .card .fuel{position:absolute;z-index:2;top:12px;left:12px;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:2px;background:#fff;color:var(--navy-d)}
 .card .fuel.lp{background:var(--red)}
 .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
@@ -243,13 +242,13 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
 .icongrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .icongrid div{background:var(--navy-d);color:#fff;border-radius:var(--r);padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
 .icongrid svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.icongrid .ico{height:54px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icongrid .ico{height:68px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .icongrid div{justify-content:flex-start}
 .icongrid .ico img{height:44px;width:auto;max-width:100%}
-.icongrid .ico img.wide{height:54px}
+.icongrid .ico img.badge{height:68px}
 .icongrid span{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:12px;line-height:1.15;text-transform:uppercase}
 .fuelpanel{background:radial-gradient(120% 120% at 50% 0%,#3E6C80,#1B3441);color:#fff;border-radius:var(--r);padding:20px;display:flex;gap:16px;align-items:center;border-bottom:6px solid var(--red)}
-.fuelpanel .mfb{width:118px;height:auto;flex-shrink:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.fuelpanel .mfb{width:88px;height:auto;flex-shrink:0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 .fuelpanel svg{width:72px;height:auto;flex-shrink:0;stroke:#fff;fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 .fuelpanel .k{font-family:var(--wide);font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#CFDBE0}
 .fuelpanel b{display:block;font-family:var(--wide);font-stretch:125%;font-weight:900;font-size:20px;line-height:1.1;text-transform:uppercase;margin-top:4px}
@@ -380,9 +379,7 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
   .car-read{padding:16px 20px 18px}
   .car-model{font-size:34px}
   .car-btu b{font-size:44px}
-  .b-mf,.b-sz{top:-9%;right:-14px}
-  .b-mf{width:142px}
-  .b-sz{width:150px}
+  .b-mf,.b-sz{top:-4%;right:4px;width:116px}
   .car-dots button{font-size:13px}
   .statbar div{padding:20px 32px}
   .statbar b{font-size:30px}
@@ -466,8 +463,8 @@ input[type=range]{width:100%;accent-color:var(--red);height:32px}
       <div class="car-stage" id="carStage">
         <div class="car-ghost" id="carGhost" aria-hidden="true"></div>
         <div class="car-floor" aria-hidden="true"></div>
-        <img class="b-sz" src="assets/img/icons/sub-zero-badge.png" alt="" aria-hidden="true" width="486" height="360">
-        <img class="b-mf" src="assets/img/icons/multi-fuel-badge.png" alt="" aria-hidden="true" width="442" height="360">
+        <img class="b-sz" src="assets/img/icons/sub-zero-tested.webp" alt="" aria-hidden="true" width="501" height="560">
+        <img class="b-mf" src="assets/img/icons/multi-fuel-use.webp" alt="" aria-hidden="true" width="485" height="560">
       </div>
       <div class="car-read" id="carRead" aria-live="off">
         <div class="car-top"><span class="car-cat" id="carCat"></span><span class="car-count" id="carCount"></span></div>
@@ -749,11 +746,11 @@ function buyHref(m){ return withUtm(CONFIG.buyLinks[m.id] || CONFIG.shopUrl); }
 function buyAttrs(m){ return 'target="_blank" rel="noopener"'; }
 
 const gal = m => parseFloat(m.tank);
-const ICONIMG = { mf:["multi-fuel-badge",true], sz:["sub-zero-badge",true], thermo:["thermostat"], diag:["diagnostics"], tank:["fuel-tank"], time:["run-time"], csa:["csa"] };
+const ICONIMG = { mf:["multi-fuel-use.webp",true], sz:["sub-zero-tested.webp",true], thermo:["thermostat.png"], diag:["diagnostics.png"], tank:["fuel-tank.png"], time:["run-time.png"], csa:["csa.png"] };
 function features(m){
   // kerosene models use the Clayton icon set (assets/img/icons/); propane keeps line icons
   if (m.fam === "kero") return [
-    ["@mf","Multi-Fuel Certified"],
+    ["@mf","Multi-Fuel Use"],
     ...(m.thermo ? [["@thermo","Onboard Thermostat"]] : []),
     ["@diag","Built-In Digital Diagnostics"],
     ["@tank", gal(m) + " Gallon Fuel Tank"],
@@ -800,7 +797,7 @@ function renderLineup(fam){
   grid.setAttribute("aria-labelledby", "tab-" + fam);
   grid.innerHTML = list.map(m => `
     <article class="card">
-      <div class="pic prodbg"><span class="fuel ${m.fam}">${famName(m.fam)}</span>${m.fam === "kero" ? '<img class="mfb" src="assets/img/icons/multi-fuel-badge.png" alt="Multi-fuel certified" loading="lazy">' : '<img class="mfb" src="assets/img/icons/sub-zero-badge.png" alt="Sub-zero tested" loading="lazy">'}${photo(m)}</div>
+      <div class="pic prodbg"><span class="fuel ${m.fam}">${famName(m.fam)}</span>${m.fam === "kero" ? '<img class="mfb" src="assets/img/icons/multi-fuel-use.webp" alt="Multi-fuel use badge" loading="lazy">' : '<img class="mfb" src="assets/img/icons/sub-zero-tested.webp" alt="Sub-zero tested badge" loading="lazy">'}${photo(m)}</div>
       <div class="body">
         <h3>${m.id}<span>${m.tagline}</span></h3>
         <div class="specs3">
@@ -875,14 +872,14 @@ function renderSpot(id){
     </div>
     <ol class="callouts" aria-label="${m.id} features">${callouts(m).map((c,i) => `<li><span class="n">${i+1}</span><span>${c}</span></li>`).join("")}</ol>
     <div class="fuelpanel">
-      ${kero ? '<img class="mfb" src="assets/img/icons/multi-fuel-badge.png" alt="" loading="lazy">' : `<svg aria-hidden="true" viewBox="0 0 200 280">${TANK.replace(/<\/?svg[^>]*>/g,"")}</svg>`}
-      <div><div class="k">${kero ? "Multi-fuel certified" : "For use with"}</div>
+      ${kero ? '<img class="mfb" src="assets/img/icons/multi-fuel-use.webp" alt="" loading="lazy">' : `<svg aria-hidden="true" viewBox="0 0 200 280">${TANK.replace(/<\/?svg[^>]*>/g,"")}</svg>`}
+      <div><div class="k">For use with</div>
         <b>${kero ? "Diesel | K-1 Kerosene | Jet-A | JP-8" : m.tank + " propane tank"}</b>
         <p>${kero ? "Also runs on #1/#2 heating oil. Fuel sold separately." : "10-ft. hose and regulator included. Tank sold separately."}</p></div>
     </div>
     <div class="icongrid" style="--n:${features(m).length}">${features(m).map(([k,t]) => {
       const ic = k[0] === "@"
-        ? `<div class="ico"><img src="assets/img/icons/${ICONIMG[k.slice(1)][0]}.png" alt="" ${ICONIMG[k.slice(1)][1] ? 'class="wide"' : ""} loading="lazy"></div>`
+        ? `<div class="ico"><img src="assets/img/icons/${ICONIMG[k.slice(1)][0]}" alt="" ${ICONIMG[k.slice(1)][1] ? 'class="badge"' : ""} loading="lazy"></div>`
         : `<div class="ico"><svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k]}</svg></div>`;
       return `<div>${ic}<span>${t}</span></div>`; }).join("")}</div>
     <table class="spectable">
